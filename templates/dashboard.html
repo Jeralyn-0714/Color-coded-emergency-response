@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Emergency Monitoring System — Dashboard{% endblock %}
+
+{% block body %}
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-800/95 backdrop-blur border-b border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16">
+                <h1 class="text-lg sm:text-xl font-bold bg-gradient-to-r from-rose-600 to-amber-500 bg-clip-text text-transparent">
+                    Emergency Monitoring System
+                </h1>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    {% if current_user.is_admin %}
+                    <a href="{{ url_for('admin') }}" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hidden sm:inline">Admin</a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400">Log out</a>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">Live</span>
+                    <span id="live-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" title="Connected"></span>
+                    <button type="button" id="dark-mode-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors" aria-label="Toggle dark mode">
+                        <svg id="icon-sun" class="w-5 h-5 text-amber-500 hidden dark:block" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+                        <svg id="icon-moon" class="w-5 h-5 text-slate-600 dark:hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        <!-- Stats Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card-stat bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-5 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Alerts</p>
+                        <p id="stat-total" class="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white mt-1">—</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="card-stat bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-5 animate-fade-in" style="animation-delay: 0.05s">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Emergencies</p>
+                        <p id="stat-active" class="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 mt-1">—</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="card-stat bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-5 animate-fade-in" style="animation-delay: 0.1s">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Devices Reporting</p>
+                        <p id="stat-devices" class="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">—</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map + Alert Feed Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Map Section -->
+            <div class="lg:col-span-2">
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                        <h2 class="font-semibold text-slate-800 dark:text-white">Map View — Philippines</h2>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">Green=Landslide · Yellow=Medical · Red=Fire · Blue=Flood · White=Assistance</span>
+                    </div>
+                    <div id="map-container" class="relative h-[320px] sm:h-[400px] lg:h-[480px]">
+                        <div id="map-skeleton" class="absolute inset-0 bg-slate-200 dark:bg-slate-700 animate-pulse flex items-center justify-center">
+                            <span class="text-slate-500 dark:text-slate-400">Loading map…</span>
+                        </div>
+                        <div id="map" class="absolute inset-0" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Feed -->
+            <div class="lg:col-span-1">
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[500px] lg:max-h-[560px]">
+                    <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700">
+                        <h2 class="font-semibold text-slate-800 dark:text-white">Latest Alerts</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Updates every 5s</p>
+                    </div>
+                    <div id="alert-feed" class="flex-1 overflow-y-auto p-3 space-y-2 min-h-[200px]">
+                        <!-- Loading skeleton -->
+                        <div id="feed-skeleton" class="space-y-2">
+                            <div class="h-16 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"></div>
+                            <div class="h-16 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"></div>
+                            <div class="h-16 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"></div>
+                            <div class="h-16 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"></div>
+                        </div>
+                        <div id="feed-list" class="space-y-2 hidden"></div>
+                        <p id="feed-empty" class="text-sm text-slate-500 dark:text-slate-400 py-4 text-center hidden">No alerts yet. Alerts from devices will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

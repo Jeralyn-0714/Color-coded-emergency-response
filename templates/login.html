@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Login — Emergency Monitoring System{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8">
+    <div class="w-full max-w-sm">
+        <h1 class="text-2xl font-bold text-center bg-gradient-to-r from-rose-600 to-amber-500 bg-clip-text text-transparent mb-2">
+            Emergency Monitoring System
+        </h1>
+        <p class="text-center text-slate-500 dark:text-slate-400 text-sm mb-6">Sign in to your account</p>
+
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-6">
+            <form method="post" action="{{ url_for('login') }}" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Username</label>
+                    <input type="text" id="username" name="username" required autofocus
+                           class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                           placeholder="Enter username">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+                    <input type="password" id="password" name="password" required
+                           class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                           placeholder="Enter password">
+                </div>
+                <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-rose-600 to-amber-500 text-white font-medium hover:opacity-90 focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 transition">
+                    Log in
+                </button>
+            </form>
+
+            {% if registration_open %}
+            <p class="mt-4 text-center text-sm text-slate-500 dark:text-slate-400">
+                No account? <a href="{{ url_for('register') }}" class="text-rose-600 dark:text-rose-400 font-medium hover:underline">Register as admin</a> (one-time setup)
+            </p>
+            {% else %}
+            <p class="mt-4 text-center text-sm text-slate-500 dark:text-slate-400">
+                New users are added by the administrator.
+            </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

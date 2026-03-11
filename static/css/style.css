@@ -1,0 +1,71 @@
+/* Emergency Response System — Custom styles and overrides */
+
+/* Smooth transitions for dark mode */
+html.dark body,
+body.dark {
+    color-scheme: dark;
+}
+
+/* Card hover subtle effect */
+.card-stat:hover {
+    transform: translateY(-1px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Alert badge colors (match emergency types) */
+.badge-green { background-color: #22c55e; color: #fff; }
+.badge-yellow { background-color: #eab308; color: #1e293b; }
+.badge-red { background-color: #ef4444; color: #fff; }
+.badge-blue { background-color: #3b82f6; color: #fff; }
+.badge-white { background-color: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+
+.dark .badge-white {
+    background-color: #334155;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+/* Leaflet popup in dark mode */
+.dark .leaflet-popup-content-wrapper {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: 0.5rem;
+}
+
+.dark .leaflet-popup-tip {
+    background: #1e293b;
+}
+
+/* Scrollbar styling for alert feed */
+#alert-feed::-webkit-scrollbar {
+    width: 6px;
+}
+
+#alert-feed::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#alert-feed::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.dark #alert-feed::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+
+/* Animation for new alert items */
+.alert-item {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

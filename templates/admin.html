@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Admin — Add Users{% endblock %}
+
+{% block body %}
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-800/95 backdrop-blur border-b border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16">
+                <h1 class="text-lg sm:text-xl font-bold bg-gradient-to-r from-rose-600 to-amber-500 bg-clip-text text-transparent">
+                    Emergency Monitoring System — Admin
+                </h1>
+                <nav class="flex items-center gap-2 sm:gap-4">
+                    <a href="{{ url_for('index') }}" class="text-sm text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 font-medium">Dashboard</a>
+                    <a href="{{ url_for('logout') }}" class="text-sm text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 font-medium">Log out</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <section class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 mb-8">
+            <h2 class="text-lg font-semibold text-slate-800 dark:text-white mb-4">Add new user</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">New users can log in with the username and password you set. They will not have admin access.</p>
+            <form method="post" action="{{ url_for('admin') }}" class="space-y-4">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Username</label>
+                    <input type="text" id="username" name="username" required minlength="2"
+                           class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                           placeholder="e.g. operator1">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+                    <input type="password" id="password" name="password" required minlength="4"
+                           class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+                           placeholder="At least 4 characters">
+                </div>
+                <button type="submit" class="py-2.5 px-4 rounded-lg bg-gradient-to-r from-rose-600 to-amber-500 text-white font-medium hover:opacity-90 focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 transition">
+                    Add user
+                </button>
+            </form>
+        </section>
+
+        <section class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <h2 class="text-lg font-semibold text-slate-800 dark:text-white px-6 py-4 border-b border-slate-200 dark:border-slate-700">Users</h2>
+            <ul class="divide-y divide-slate-200 dark:divide-slate-700">
+                {% for u in users %}
+                <li class="px-6 py-3 flex items-center justify-between gap-4">
+                    <span class="font-medium text-slate-800 dark:text-white">{{ u.username }}</span>
+                    {% if u.is_admin %}
+                    <span class="text-xs px-2 py-1 rounded bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300">Admin</span>
+                    {% else %}
+                    <span class="text-xs text-slate-500 dark:text-slate-400">User</span>
+                    {% endif %}
+                </li>
+                {% else %}
+                <li class="px-6 py-6 text-slate-500 dark:text-slate-400 text-sm">No users yet. Add one above.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+{% endblock %}
